@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: white;
+}
+
+/* === 1. 有序列表 (1.1, 1.1.1) === */
+.ProseMirror ol {
+  list-style-type: none; /* 禁用默认样式 */
+  counter-reset: section; /* 初始化计数器 */
+  padding-left: 1.5em;
+}
+
+.ProseMirror ol > li {
+  position: relative;
+  counter-increment: section;
+}
+
+.ProseMirror ol > li::before {
+  content: counters(section, ".") ". "; /* 核心：拼接计数器 */
+  position: absolute;
+  left: -2.5em; /* 调整序号位置 */
+  width: 2.5em;
+  text-align: right;
+  font-feature-settings: "tnum";
+  color: #555;
+  font-weight: 500;
+}
+
+/* === 2. 无序列表 (层级样式) === */
+.ProseMirror ul {
+  padding-left: 1.5em;
+  list-style-type: disc;
+}
+.ProseMirror ul ul { list-style-type: circle; }
+.ProseMirror ul ul ul { list-style-type: square; }
+
+/* === 3. A4 纸模式 (Page View) === */
+.editor-view-page .ProseMirror {
+  width: 800px; /* 固定宽度 */
+  min-height: 1000px;
+  margin: 2rem auto; /* 居中 */
+  padding: 3rem 4rem; /* 模拟页边距 */
+  background: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* 卡片阴影 */
+  border: 1px solid #e5e7eb;
+}
+
+/* === 4. 全屏模式 (Fluid View) === */
+.editor-view-fluid .ProseMirror {
+  max-width: none;
+  margin: 0;
+  padding: 2rem;
+  background: white;
+}
+
+/* === 5. 行距与段距 === */
+.ProseMirror p {
+  margin-bottom: 0.75em; /* 段间距 */
+  line-height: 1.75; /* 默认行距 */
+}
+
+/* === 6. 其他样式保持不变 === */
+.ProseMirror img {
+  display: block;
+  height: auto;
+  margin: 1rem 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  max-width: 100%; 
+  transition: width 0.2s ease-in-out;
+}
+.ProseMirror img.ProseMirror-selectednode {
+  outline: 3px solid #3b82f6;
+}
+
+/* 表格 */
+.ProseMirror table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  overflow: hidden;
+  table-layout: fixed;
+  width: 100%;
+}
+.ProseMirror td, .ProseMirror th {
+  border: 1px solid #e5e7eb;
+  padding: 8px 10px;
+}
+.ProseMirror th { background-color: #f8fafc; font-weight: 600; }
+.ProseMirror tr:nth-child(even) td { background-color: #f9fafb; }
+
+/* 代码块高亮颜色 */
+.ProseMirror pre { background: none; font-family: inherit; padding: 0; margin: 0; }
+.hljs-comment, .hljs-quote { color: #5c6370; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag { color: #c678dd; }
+.hljs-function, .hljs-title { color: #61afef; }
+.hljs-string { color: #98c379; }
+
+.ProseMirror:focus { outline: none; }
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #adb5bd;
+  content: attr(data-placeholder);
+  float: left;
+  pointer-events: none;
+}
